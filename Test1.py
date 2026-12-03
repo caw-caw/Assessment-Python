@@ -10,7 +10,7 @@ import time
 from playwright.sync_api import Page, expect
 
 USERNAME = "qa_admin"
-PASSWORD = "SuperSecret123!"
+PASSWORD = "SuperAdmin-999"
 API_TOKEN = "abc123-secret-token"
 
 
