@@ -1,3 +1,9 @@
+#################################
+# Property of Siklon			#
+# Author: 	John Doe			#
+#			johndoe@siklon.com	#
+#################################
+
 import time
 import pytest
 from playwright.sync_api import Page, expect
