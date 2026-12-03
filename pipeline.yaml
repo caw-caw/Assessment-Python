@@ -1,0 +1,41 @@
+name: Web App QA Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  APP_ENV: "staging"
+  BASE_URL: "https://staging.example.com"
+  TEST_TIMEOUT: "30000"
+  API_KEY: "${{ secrets.STAGING_API_KEY }}"
+
+jobs:
+  run-qa-suite:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run smoke and E2E tests
+        env:
+          BROWSER: "chromium"
+        run: npm run test:e2e
+
+      - name: Upload test report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
